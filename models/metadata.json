@@ -1,0 +1,329 @@
+{
+  "created_at": "2026-11-29T22:24:40",
+  "model_version": "knn-2026-11-29",
+  "algorithm": "KNN",
+  "class_names": [
+    "1000 kelapasawit",
+    "50 cendrawasih",
+    "50 komodo"
+  ],
+  "class_display_names": {
+    "1000 kelapasawit": "1000 Rupiah (Kelapa Sawit)",
+    "50 cendrawasih": "50 Rupiah (Cendrawasih)",
+    "50 komodo": "50 Rupiah (Komodo)"
+  },
+  "class_slugs": {
+    "1000 kelapasawit": "1000-kelapa-sawit",
+    "50 cendrawasih": "50-cendrawasih",
+    "50 komodo": "50-komodo"
+  },
+  "feature_names": [
+    "H_mean",
+    "H_std",
+    "S_mean",
+    "S_std",
+    "V_mean",
+    "V_std",
+    "GLCM_contrast",
+    "GLCM_correlation",
+    "GLCM_energy",
+    "GLCM_homogeneity",
+    "EDGE_chord_len",
+    "EDGE_chord_count",
+    "EDGE_rad_tan_ratio",
+    "RADIAL_grad_c",
+    "RADIAL_rt_c",
+    "RADIAL_std_c",
+    "RADIAL_grad_m",
+    "RADIAL_rt_m",
+    "RADIAL_std_m",
+    "RADIAL_grad_o",
+    "RADIAL_rt_o",
+    "RADIAL_std_o",
+    "LBP_0",
+    "LBP_1",
+    "LBP_2",
+    "LBP_3",
+    "LBP_4",
+    "LBP_5",
+    "LBP_6",
+    "LBP_7",
+    "LBP_8",
+    "LBP_9"
+  ],
+  "orb_bovw_clusters": 16,
+  "sift_bovw_clusters": 32,
+  "total_feature_dims": 80,
+  "extractor_config": {
+    "max_input_dim": 1024,
+    "target_size": [
+      128,
+      128
+    ],
+    "canonical_crop_size": 192,
+    "blur_kernel": 5,
+    "white_balance_min_bg_s": 14.0,
+    "white_balance_max_bg_s": 42.0,
+    "white_balance_min_bg_v": 115.0,
+    "white_balance_alpha": 0.65,
+    "min_area_ratio": 0.02,
+    "max_area_ratio": 0.92,
+    "min_circularity": 0.68,
+    "min_circle_fill": 0.82,
+    "min_solidity": 0.9,
+    "min_aspect_ratio": 0.8,
+    "morph_kernel_ratio": 0.015,
+    "border_strip_ratio": 0.02,
+    "clahe_clip_limit": 2.0,
+    "clahe_tile_grid": [
+      8,
+      8
+    ],
+    "circular_hue": true,
+    "glcm_levels": 16,
+    "glcm_distances": [
+      1
+    ],
+    "glcm_angles": [
+      0.0,
+      0.7853981633974483,
+      1.5707963267948966,
+      2.356194490192345
+    ],
+    "orb_size": [
+      256,
+      256
+    ],
+    "orb_nfeatures": 500,
+    "orb_scale_factor": 1.2,
+    "orb_nlevels": 8,
+    "orb_edge_threshold": 15,
+    "orb_patch_size": 15,
+    "bovw_clusters": 16,
+    "use_orb": true,
+    "lbp_points": 8,
+    "lbp_radius": 1,
+    "use_sift": true,
+    "sift_nfeatures": 350,
+    "sift_bovw_clusters": 32,
+    "fisher_power": 0.45
+  },
+  "best_params": {
+    "metric": "euclidean",
+    "n_neighbors": 15,
+    "weights": "distance"
+  },
+  "cv_best_macro_f1": 0.9709193218013544,
+  "f1_vs_k": [
+    {
+      "k": 1,
+      "train_f1": 1.0,
+      "val_f1": 0.9775
+    },
+    {
+      "k": 3,
+      "train_f1": 1.0,
+      "val_f1": 0.9774
+    },
+    {
+      "k": 5,
+      "train_f1": 1.0,
+      "val_f1": 0.9771
+    },
+    {
+      "k": 7,
+      "train_f1": 1.0,
+      "val_f1": 0.976
+    },
+    {
+      "k": 9,
+      "train_f1": 1.0,
+      "val_f1": 0.9666
+    },
+    {
+      "k": 11,
+      "train_f1": 1.0,
+      "val_f1": 0.972
+    },
+    {
+      "k": 13,
+      "train_f1": 1.0,
+      "val_f1": 0.9764
+    },
+    {
+      "k": 15,
+      "train_f1": 1.0,
+      "val_f1": 0.9709
+    }
+  ],
+  "rejection_threshold": 18.5,
+  "metrics": {
+    "test_size": 45,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "target_met": true,
+    "per_class": [
+      {
+        "label": "1000 kelapasawit",
+        "slug": "1000-kelapa-sawit",
+        "name": "1000 Rupiah (Kelapa Sawit)",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 15
+      },
+      {
+        "label": "50 cendrawasih",
+        "slug": "50-cendrawasih",
+        "name": "50 Rupiah (Cendrawasih)",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 14
+      },
+      {
+        "label": "50 komodo",
+        "slug": "50-komodo",
+        "name": "50 Rupiah (Komodo)",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 16
+      }
+    ],
+    "confusion_matrix": [
+      [
+        15,
+        0,
+        0
+      ],
+      [
+        0,
+        14,
+        0
+      ],
+      [
+        0,
+        0,
+        16
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "1000 kelapasawit",
+      "50 cendrawasih",
+      "50 komodo"
+    ],
+    "confusion_matrix_display_labels": [
+      "1000 Rupiah (Kelapa Sawit)",
+      "50 Rupiah (Cendrawasih)",
+      "50 Rupiah (Komodo)"
+    ],
+    "dataset_summary": {
+      "total_images": 245,
+      "valid_images": 245,
+      "failed_images": 0,
+      "unique_coins": 60,
+      "train_images": 200,
+      "test_images": 45,
+      "classes": 3
+    }
+  },
+  "benchmarks": [
+    {
+      "level": "Level 1",
+      "features": "HSV + GLCM + Edge + Radial + LBP (32D)",
+      "classifier": "KNN",
+      "cv_macro_f1": 0.8471,
+      "test_accuracy": 0.9333,
+      "test_macro_f1": 0.9353
+    },
+    {
+      "level": "Level 1",
+      "features": "HSV + GLCM + Edge + Radial + LBP (32D)",
+      "classifier": "SVM (RBF)",
+      "cv_macro_f1": 0.9814,
+      "test_accuracy": 0.9778,
+      "test_macro_f1": 0.9776
+    },
+    {
+      "level": "Level 1",
+      "features": "HSV + GLCM + Edge + Radial + LBP (32D)",
+      "classifier": "Random Forest",
+      "cv_macro_f1": 1.0,
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0
+    },
+    {
+      "level": "Level 1",
+      "features": "HSV + GLCM + Edge + Radial + LBP (32D)",
+      "classifier": "Hybrid (SVM + KNN)",
+      "cv_macro_f1": 0.946,
+      "test_accuracy": 0.9778,
+      "test_macro_f1": 0.9776
+    },
+    {
+      "level": "Level 2",
+      "features": "ORB + RootSIFT BoVW (48D)",
+      "classifier": "KNN",
+      "cv_macro_f1": 0.781,
+      "test_accuracy": 0.7556,
+      "test_macro_f1": 0.7523
+    },
+    {
+      "level": "Level 2",
+      "features": "ORB + RootSIFT BoVW (48D)",
+      "classifier": "SVM (RBF)",
+      "cv_macro_f1": 0.86,
+      "test_accuracy": 0.8889,
+      "test_macro_f1": 0.887
+    },
+    {
+      "level": "Level 2",
+      "features": "ORB + RootSIFT BoVW (48D)",
+      "classifier": "Random Forest",
+      "cv_macro_f1": 0.8489,
+      "test_accuracy": 0.8,
+      "test_macro_f1": 0.7817
+    },
+    {
+      "level": "Level 2",
+      "features": "ORB + RootSIFT BoVW (48D)",
+      "classifier": "Hybrid (SVM + KNN)",
+      "cv_macro_f1": 0.8416,
+      "test_accuracy": 0.8889,
+      "test_macro_f1": 0.887
+    },
+    {
+      "level": "Level 3",
+      "features": "Fusion Kalibrasi Penuh (80D)",
+      "classifier": "KNN",
+      "cv_macro_f1": 0.9709,
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0
+    },
+    {
+      "level": "Level 3",
+      "features": "Fusion Kalibrasi Penuh (80D)",
+      "classifier": "SVM (RBF)",
+      "cv_macro_f1": 1.0,
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0
+    },
+    {
+      "level": "Level 3",
+      "features": "Fusion Kalibrasi Penuh (80D)",
+      "classifier": "Random Forest",
+      "cv_macro_f1": 0.991,
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0
+    },
+    {
+      "level": "Level 3",
+      "features": "Fusion Kalibrasi Penuh (80D)",
+      "classifier": "Hybrid (SVM + KNN)",
+      "cv_macro_f1": 0.9814,
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0
+    }
+  ]
+}

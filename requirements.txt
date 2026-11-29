@@ -1,0 +1,13 @@
+# requirements.txt - Sistem Klasifikasi Uang Koin Jadul & Backend Web API
+opencv-python>=4.5.0           # Preprocessing, segmentasi, CLAHE, ORB
+scikit-image>=0.19.0           # GLCM (graycomatrix/graycoprops)
+# scikit-learn dibatasi <1.6: DLL versi terbaru diblokir Windows Smart App
+# Control di mesin pengembangan. 1.5.2 sudah teruji berjalan.
+scikit-learn>=1.0.0,<1.6       # KNN, MiniBatchKMeans, StandardScaler, StratifiedGroupKFold
+numpy>=1.21.0                  # Manipulasi array numerik
+pandas>=1.3.0                  # Manajemen metadata & pelaporan metrik
+joblib>=1.1.0                  # Save/load pipeline KNN dan Scaler
+matplotlib>=3.4.0              # Visualisasi Confusion Matrix & kurva F1 vs k
+fastapi>=0.110.0               # Backend REST API
+uvicorn[standard]>=0.29.0      # ASGI server untuk FastAPI
+python-multipart>=0.0.9        # Upload multipart/form-data

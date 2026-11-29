@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/*
+  Design Read:
+  Reading this as: Editorial Numismatic Vision System & Encyclopedia for academic evaluators and coin collectors,
+  in a Swiss Neo-Brutalist editorial language (design-web.jpg), dial ENERGY 3 / RHYTHM 3 / MOTION 2.
+*/
+
+@theme {
+  --color-paper: #e6e6e6;
+  --color-ink: #0a0a0a;
+  --color-signal: #ef3b24;
+  --color-signal-strong: #c42a17;
+  --color-muted: #5a5a5a;
+  --color-line: rgb(10 10 10 / 0.2);
+
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-display-xl: clamp(4.25rem, 17vw, 15.5rem);
+  --text-display-lg: clamp(3.25rem, 11vw, 9.5rem);
+  --text-headline: clamp(1.75rem, 4vw, 3rem);
+  --text-label: 0.6875rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  [role="button"],
+  [role="tab"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal-strong);
+    outline-offset: 2px;
+  }
+
+  .font-display-wide {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 125;
+  }
+}
+
+@keyframes slash-shift {
+  0%,
+  100% {
+    transform: translateX(0) skewX(-22deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(6px) skewX(-22deg);
+    opacity: 1;
+  }
+}
+
+.animate-slash-1 {
+  animation: slash-shift 0.9s ease-in-out infinite;
+}
+.animate-slash-2 {
+  animation: slash-shift 0.9s ease-in-out 0.15s infinite;
+}
+.animate-slash-3 {
+  animation: slash-shift 0.9s ease-in-out 0.3s infinite;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: reveal-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-slash-1,
+  .animate-slash-2,
+  .animate-slash-3,
+  .animate-reveal {
+    animation: none !important;
+  }
+}

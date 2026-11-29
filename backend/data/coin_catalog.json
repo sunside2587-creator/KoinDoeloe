@@ -1,0 +1,521 @@
+[
+  {
+    "slug": "50-komodo",
+    "model_label": "50 komodo",
+    "identity": {
+      "official_name": "Uang Logam Rupiah Pecahan 50 Tahun Emisi 1991",
+      "name": "50 Rupiah - Komodo",
+      "denomination": 50,
+      "currency": "Rupiah (IDR)",
+      "series": "Seri Emisi 1991 (Fauna dan Budaya Indonesia)",
+      "emission_year": "1991",
+      "minting_years": "1991 - 1998",
+      "issuer": "Bank Indonesia",
+      "minter": "Perum Peruri (Perusahaan Umum Percetakan Uang Republik Indonesia)"
+    },
+    "specs": {
+      "material": "Aluminium-Perunggu (Aluminium Bronze)",
+      "composition": "Paduan Tembaga (Cu), Aluminium (Al), dan Nikel (Ni)",
+      "color": "Kuning keemasan",
+      "diameter_mm": 20.0,
+      "thickness_mm": 1.58,
+      "weight_g": 3.18,
+      "shape": "Bulat",
+      "edge": "Bergerigi (128 gerigi / Reeded)"
+    },
+    "design": {
+      "obverse": {
+        "description": "Menampilkan lambang negara Garuda Pancasila di bagian tengah, angka tahun cetak (1991 - 1998, spesimen pada dataset bertahun 1996) tepat di bawah perisai Garuda, serta tulisan melengkung BANK INDONESIA di bagian bawah.",
+        "inscriptions": [
+          "BANK INDONESIA",
+          "BHINNEKA TUNGGAL IKA",
+          "1991 - 1998"
+        ],
+        "image_url": "/api/samples/50-komodo?side=obverse"
+      },
+      "reverse": {
+        "description": "Menampilkan relief Komodo (Varanus komodoensis) menghadap ke kiri di atas batu, angka nominal Rp 50 di kanan atas, dan tulisan Komodo di kiri bawah.",
+        "inscriptions": [
+          "Rp 50",
+          "Komodo"
+        ],
+        "image_url": "/api/samples/50-komodo?side=reverse"
+      },
+      "designer": "Tim Desainer Perum Peruri"
+    },
+    "story": {
+      "title": "Komodo, Kadal Purba Endemik Nusa Tenggara Timur",
+      "origin_region": "Taman Nasional Komodo, Nusa Tenggara Timur",
+      "paragraphs": [
+        "Relief pada sisi belakang koin ini mengangkat Komodo (Varanus komodoensis), spesies kadal terbesar di dunia yang hanya hidup secara alami di Kepulauan Komodo, Rinca, Flores, Gili Motang, dan Padar.",
+        "Penetapan Komodo pada uang logam Rp50 bertepatan dengan diakuinya Taman Nasional Komodo sebagai Situs Warisan Dunia UNESCO pada tahun 1991, sekaligus menjadi pengingat kekayaan fauna endemik Nusantara."
+      ]
+    },
+    "history": {
+      "era": "Era Orde Baru (Dekade 1990-an)",
+      "paragraphs": [
+        "Koin Rp50 Komodo diterbitkan pada 1991 bersama koin Rp100 Karapan Sapi untuk menggantikan seri koin lama berbahan kupronikel dengan paduan aluminium-perunggu yang lebih ringan dan ekonomis.",
+        "Sepanjang dekade 1990-an, koin ini menjadi alat transaksi harian utama untuk jajanan pasar, ongkos angkutan, dan kembalian ritel sebelum nilainya tergerus inflasi pascakrisis moneter 1998."
+      ]
+    },
+    "legal_status": {
+      "status": "ditarik",
+      "withdrawn_date": "2006-11-30",
+      "legal_basis": "Peraturan Bank Indonesia (PBI) No. 8/27/PBI/2006",
+      "exchangeable": false,
+      "note": "Dicabut dari peredaran sejak 30 November 2006. Masa penukaran di Bank Indonesia berlangsung 10 tahun dan telah berakhir pada 29 November 2016."
+    },
+    "variants": [
+      {
+        "year": "1991",
+        "material": "Aluminium-Perunggu",
+        "mintage": null,
+        "note": "Tahun emisi perdana (KM# 52)"
+      },
+      {
+        "year": "1992",
+        "material": "Aluminium-Perunggu",
+        "mintage": null,
+        "note": "Cetak reguler"
+      },
+      {
+        "year": "1993",
+        "material": "Aluminium-Perunggu",
+        "mintage": null,
+        "note": "Cetak reguler"
+      },
+      {
+        "year": "1994",
+        "material": "Aluminium-Perunggu",
+        "mintage": null,
+        "note": "Cetak reguler"
+      },
+      {
+        "year": "1995",
+        "material": "Aluminium-Perunggu",
+        "mintage": null,
+        "note": "Cetak reguler"
+      },
+      {
+        "year": "1996",
+        "material": "Aluminium-Perunggu",
+        "mintage": null,
+        "note": "Cetak reguler (spesimen utama pada dataset)"
+      },
+      {
+        "year": "1997",
+        "material": "Aluminium-Perunggu",
+        "mintage": null,
+        "note": "Cetak reguler"
+      },
+      {
+        "year": "1998",
+        "material": "Aluminium-Perunggu",
+        "mintage": null,
+        "note": "Tahun cetak terakhir"
+      }
+    ],
+    "collector_value": {
+      "currency": "IDR",
+      "updated_at": "2026-11",
+      "by_grade": [
+        {
+          "grade": "UNC",
+          "min": 15000,
+          "max": 45000
+        },
+        {
+          "grade": "XF",
+          "min": 5000,
+          "max": 12000
+        },
+        {
+          "grade": "VF",
+          "min": 2000,
+          "max": 5000
+        },
+        {
+          "grade": "F",
+          "min": 1000,
+          "max": 2000
+        }
+      ],
+      "source": "Pantauan pasar numismatik Indonesia & katalog Numista (KM# 52)",
+      "disclaimer": "Harga bersifat perkiraan pasar kolektor dan dapat berbeda tergantung tahun cetak, kelangkaan, dan kondisi kilau asli."
+    },
+    "care": {
+      "grading_tips": [
+        "Periksa ketajaman sisik dan garis tubuh Komodo di sisi belakang sebagai penentu utama tingkat keausan.",
+        "Pada kondisi UNC (Uncirculated), warna kuning keemasan masih berkilau merata tanpa noda sidik jari."
+      ],
+      "storage_tips": [
+        "Simpan dalam holder koin bebas PVC (mylar flip atau kapsul akrilik) di tempat kering bersuhu stabil.",
+        "Pegang hanya pada bagian tepi koin agar minyak dari kulit tidak meninggalkan bekas oksidasi."
+      ],
+      "donts": [
+        "Jangan menggosok atau memoles koin dengan cairan pembersih logam atau bahan abrasif karena dapat merusak patina dan menurunkan nilai koleksi.",
+        "Jangan menyimpan koin bercampur dalam wadah lembap yang mempercepat bercak hijau tembaga."
+      ]
+    },
+    "fun_facts": [
+      "Merupakan koin kuning aluminium-perunggu emisi 1991 dengan desain Komodo (Varanus komodoensis) yang ikonik sepanjang dekade 1990-an.",
+      "Dicetak selama delapan tahun berturut-turut dari 1991 hingga 1998 dengan ukuran diameter tepat 20 mm dan berat 3,18 gram.",
+      "Dalam klasifikasi citra, warna kuning keemasannya menjadi pembeda cepat terhadap Rp50 Cendrawasih yang berwarna perak dan terhadap koin dwi-logam Rp1000 Kelapa Sawit."
+    ],
+    "similar_coins": [
+      {
+        "slug": "1000-kelapa-sawit",
+        "how_to_differ": "Rp50 Komodo berbahan padat Aluminium-Perunggu kuning keemasan penuh berdiameter 20 mm (3,18 g), sedangkan Rp1000 Kelapa Sawit merupakan koin dwi-logam berdiameter lebih lebar 26 mm (8,6 g) yang memadukan inti emas dengan cincin luar perak Kupronikel."
+      },
+      {
+        "slug": "50-cendrawasih",
+        "how_to_differ": "Keduanya bernominal Rp50. Bedakan lewat warna kuning keemasan (emisi 1991) dan diameter lebih kecil 20 mm pada Rp50 Komodo dibanding putih keperakan (emisi 1971) berdiameter 24 mm pada Rp50 Cendrawasih."
+      }
+    ],
+    "references": [
+      {
+        "title": "Bank Indonesia - Daftar Uang Rupiah Logam yang Dicabut dan Ditarik dari Peredaran (PBI No. 8/27/PBI/2006)",
+        "url": "https://www.bi.go.id",
+        "accessed_at": "2026-11"
+      },
+      {
+        "title": "Numista Catalog (KM# 52) - 50 Rupiah Komodo (1991-1998)",
+        "url": "https://en.numista.com",
+        "accessed_at": "2026-11"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "verified_by": "Katalog Numismatik Bank Indonesia & Numista (KM# 52)",
+      "verified_at": "2026-11-29"
+    }
+  },
+  {
+    "slug": "50-cendrawasih",
+    "model_label": "50 cendrawasih",
+    "identity": {
+      "official_name": "Uang Logam Rupiah Pecahan 50 Tahun Emisi 1971",
+      "name": "50 Rupiah - Cendrawasih",
+      "denomination": 50,
+      "currency": "Rupiah (IDR)",
+      "series": "Seri Emisi 1971 (Fauna Nusantara)",
+      "emission_year": "1971",
+      "minting_years": "1971 - 1990 (dicetak dengan angka tahun tetap 1971)",
+      "issuer": "Bank Indonesia",
+      "minter": "Perum Peruri (Perusahaan Umum Percetakan Uang Republik Indonesia)"
+    },
+    "specs": {
+      "material": "Kupronikel (Cupronickel)",
+      "composition": "75% Tembaga (Cu), 25% Nikel (Ni)",
+      "color": "Putih keperakan",
+      "diameter_mm": 24.0,
+      "thickness_mm": 1.6,
+      "weight_g": 6.06,
+      "shape": "Bulat",
+      "edge": "Bergerigi (Reeded)"
+    },
+    "design": {
+      "obverse": {
+        "description": "Menampilkan tulisan BANK INDONESIA melengkung di bagian atas, angka nominal 50 berukuran besar dan kata RUPIAH di tengah, serta tahun 1971 yang diapit dua bintang kecil di bagian bawah (tanpa lambang Garuda).",
+        "inscriptions": [
+          "BANK INDONESIA",
+          "50",
+          "RUPIAH",
+          "1971"
+        ],
+        "image_url": "/api/samples/50-cendrawasih?side=obverse"
+      },
+      "reverse": {
+        "description": "Menampilkan relief Burung Cendrawasih (Paradisaea apoda) bertengger pada ranting dengan bulu ekor menjuntai, disertai teks nominal Rp 50 di sisi kanan.",
+        "inscriptions": [
+          "Rp 50"
+        ],
+        "image_url": "/api/samples/50-cendrawasih?side=reverse"
+      },
+      "designer": "Tim Desainer Perum Peruri"
+    },
+    "story": {
+      "title": "Burung Cendrawasih, Ikon Satwa Eksotis dari Papua",
+      "origin_region": "Papua dan Kepulauan Maluku Bagian Timur",
+      "paragraphs": [
+        "Burung Cendrawasih (Paradisaea apoda) dikenal luas sebagai Bird of Paradise karena keindahan bulu pejantan yang berwarna cerah dan menjuntai anggun saat melakukan tarian kawin.",
+        "Pemilihan Cendrawasih pada seri koin 1971 merupakan bagian dari upaya Bank Indonesia memperkenalkan keanekaragaman satwa dilindungi di seluruh wilayah Indonesia melalui alat pembayaran sehari-hari."
+      ]
+    },
+    "history": {
+      "era": "Awal Orde Baru (Dekade 1970-an - 1980-an)",
+      "paragraphs": [
+        "Seri koin 1971 menandai peralihan besar mata uang logam Indonesia setelah stabilisasi ekonomi akhir 1960-an, dengan menghadirkan pecahan Rp5, Rp10, Rp25, dan Rp50 berdesain fauna.",
+        "Dibandingkan penerusnya Rp50 Komodo tahun 1991, koin Rp50 Cendrawasih berbahan kupronikel berdiameter lebih besar (24 mm) dan bobot 6,06 gram sehingga terasa jauh lebih berat serta tahan korosi."
+      ]
+    },
+    "legal_status": {
+      "status": "ditarik",
+      "withdrawn_date": "2002-06-26",
+      "legal_basis": "Peraturan Bank Indonesia (PBI) No. 4/3/PBI/2002",
+      "exchangeable": false,
+      "note": "Dicabut dari peredaran sejak 26 Juni 2002. Batas akhir penukaran di Bank Indonesia berlangsung 10 tahun dan telah berakhir pada 25 Juni 2012."
+    },
+    "variants": [
+      {
+        "year": "1971",
+        "material": "Kupronikel (75% Cu, 25% Ni)",
+        "mintage": null,
+        "note": "Dicetak terus hingga 1990 dengan angka tahun tetap 1971 (KM# 35)"
+      }
+    ],
+    "collector_value": {
+      "currency": "IDR",
+      "updated_at": "2026-11",
+      "by_grade": [
+        {
+          "grade": "UNC",
+          "min": 25000,
+          "max": 75000
+        },
+        {
+          "grade": "XF",
+          "min": 10000,
+          "max": 22000
+        },
+        {
+          "grade": "VF",
+          "min": 4000,
+          "max": 9000
+        },
+        {
+          "grade": "F",
+          "min": 2000,
+          "max": 4000
+        }
+      ],
+      "source": "Pantauan pasar numismatik Indonesia & katalog Numista (KM# 35)",
+      "disclaimer": "Harga bersifat perkiraan pasar kolektor dan bergantung pada ketajaman detail bulu Cendrawasih serta keaslian patina."
+    },
+    "care": {
+      "grading_tips": [
+        "Perhatikan detail helai bulu ekor dan sayap Cendrawasih karena bagian menonjol ini paling cepat aus akibat gesekan.",
+        "Koin kupronikel yang tidak pernah dibersihkan secara kimia memiliki kilau putih metalik yang lembut atau patina abu tipis."
+      ],
+      "storage_tips": [
+        "Simpan dalam holder individual agar tidak saling bergesekan dengan koin keras lainnya.",
+        "Hindari kelembapan tinggi meskipun kupronikel jauh lebih tahan karat dibanding besi."
+      ],
+      "donts": [
+        "Jangan mencuci dengan asam cuka, sitrun, atau pasta gigi karena akan meninggalkan warna kemerahan atau permukaan kusam.",
+        "Jangan mengamplas tepi bergerigi koin."
+      ]
+    },
+    "fun_facts": [
+      "Meskipun hanya mencantumkan angka tahun 1971, koin ini terus dicetak secara berkelanjutan hingga sekitar tahun 1990 sebelum digantikan oleh Rp50 Komodo.",
+      "Bobotnya mencapai 6,06 gram dengan diameter 24 mm, hampir dua kali lipat lebih berat daripada Rp50 Komodo (3,18 gram).",
+      "Pada sisi depan koin ini belum terdapat lambang Garuda Pancasila, ciri khas desain uang logam Indonesia generasi awal 1970-an."
+    ],
+    "similar_coins": [
+      {
+        "slug": "50-komodo",
+        "how_to_differ": "Keduanya berpecahan Rp50 namun berbeda era dan bahan: Rp50 Cendrawasih berbahan Kupronikel putih keperakan (emisi 1971, 24 mm, 6,06 g), sedangkan Rp50 Komodo berbahan Aluminium-Perunggu kuning keemasan (emisi 1991, 20 mm, 3,18 g)."
+      },
+      {
+        "slug": "1000-kelapa-sawit",
+        "how_to_differ": "Rp50 Cendrawasih seluruh bidangnya berwarna putih keperakan Kupronikel (24 mm), sedangkan Rp1000 Kelapa Sawit berkonstruksi dwi-logam (26 mm) dengan cincin luar Kupronikel perak dan inti tengah kuning keemasan bergambar pohon kelapa sawit."
+      }
+    ],
+    "references": [
+      {
+        "title": "Bank Indonesia - Daftar Uang Rupiah Logam yang Dicabut dan Ditarik dari Peredaran (PBI No. 4/3/PBI/2002)",
+        "url": "https://www.bi.go.id",
+        "accessed_at": "2026-11"
+      },
+      {
+        "title": "Numista Catalog (KM# 35) - 50 Rupiah Cenderawasih (1971)",
+        "url": "https://en.numista.com",
+        "accessed_at": "2026-11"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "verified_by": "Katalog Numismatik Bank Indonesia & Numista (KM# 35)",
+      "verified_at": "2026-11-29"
+    }
+  },
+  {
+    "slug": "1000-kelapa-sawit",
+    "model_label": "1000 kelapasawit",
+    "identity": {
+      "official_name": "Uang Logam Rupiah Pecahan 1000 Tahun Emisi 1993",
+      "name": "1000 Rupiah - Kelapa Sawit",
+      "denomination": 1000,
+      "currency": "Rupiah (IDR)",
+      "series": "Seri Emisi 1993 (Flora dan Komoditas Nasional)",
+      "emission_year": "1993",
+      "minting_years": "1993 - 2000 (dicetak tahun 1993, 1994, 1995, 1996, 1997, dan 2000; spesimen dataset tahun 1995)",
+      "issuer": "Bank Indonesia",
+      "minter": "Perum Peruri (Perusahaan Umum Percetakan Uang Republik Indonesia)"
+    },
+    "specs": {
+      "material": "Dwi-Logam / Bimetal (Cincin Luar Kupronikel, Inti Tengah Aluminium-Perunggu)",
+      "composition": "Cincin luar: 75% Tembaga (Cu), 25% Nikel (Ni); Inti tengah: 92% Tembaga (Cu), 6% Aluminium (Al), 2% Nikel (Ni)",
+      "color": "Putih keperakan (cincin luar) & kuning keemasan (inti tengah)",
+      "diameter_mm": 26.0,
+      "thickness_mm": 1.9,
+      "weight_g": 8.6,
+      "shape": "Bulat (konstruksi dwi-logam konsentris dengan inti tengah 18,0 mm)",
+      "edge": "Bergerigi terputus-putus (Interrupted milled)"
+    },
+    "design": {
+      "obverse": {
+        "description": "Menampilkan lambang negara Garuda Pancasila pada inti tengah berwarna kuning keemasan disertai tahun cetak (spesimen pada dataset bertahun 1995) tepat di bawah perisai Garuda, serta tulisan melengkung BANK INDONESIA di bagian cincin luar putih keperakan.",
+        "inscriptions": [
+          "BANK INDONESIA",
+          "BHINNEKA TUNGGAL IKA",
+          "1993 - 2000"
+        ],
+        "image_url": "/api/samples/1000-kelapa-sawit?side=obverse"
+      },
+      "reverse": {
+        "description": "Menampilkan relief pohon Kelapa Sawit (Elaeis guineensis) lengkap dengan pelepah, tandan buah, dan perakaran di atas inti tengah kuning keemasan, dikelilingi tulisan KELAPA SAWIT di bagian atas dan angka nominal Rp 1000 di bagian bawah pada cincin luar keperakan.",
+        "inscriptions": [
+          "KELAPA SAWIT",
+          "Rp 1000"
+        ],
+        "image_url": "/api/samples/1000-kelapa-sawit?side=reverse"
+      },
+      "designer": "Tim Desainer Perum Peruri"
+    },
+    "story": {
+      "title": "Kelapa Sawit, Komoditas Perkebunan Strategis Nusantara",
+      "origin_region": "Sumatera dan Kalimantan, Indonesia",
+      "paragraphs": [
+        "Relief pohon Kelapa Sawit (Elaeis guineensis) pada sisi belakang koin melambangkan peran strategis sektor perkebunan kelapa sawit bagi perekonomian Indonesia sejak awal dekade 1990-an.",
+        "Visual tajuk pelepah yang rimbun di atas inti logam kuning keemasan dibingkai ring perak menjadi salah satu desain uang logam paling ikonik dan mudah dikenali oleh seluruh generasi masyarakat Indonesia."
+      ]
+    },
+    "history": {
+      "era": "Era Orde Baru hingga Reformasi (1993 - 2023)",
+      "paragraphs": [
+        "Diterbitkan pertama kali oleh Bank Indonesia pada 8 Maret 1993 sebagai uang logam dwi-logam (bimetal) reguler pertama dan satu-satunya dalam sejarah rupiah Indonesia, menggantikan peran sebagian uang kertas pecahan kecil agar lebih awet di peredaran.",
+        "Koin berdiameter 26 mm dan berat 8,60 gram ini bertahan beredar selama tiga dekade sebelum resmi dicabut dan ditarik oleh Bank Indonesia per 1 Desember 2023 bersama koin Rp500 Melati emisi 1991/1997."
+      ]
+    },
+    "legal_status": {
+      "status": "ditarik",
+      "withdrawn_date": "2023-12-01",
+      "legal_basis": "Peraturan Bank Indonesia (PBI) No. 25/10/PBI/2023",
+      "exchangeable": true,
+      "note": "Dicabut dan ditarik dari peredaran sejak 1 Desember 2023. Masyarakat masih dapat menukarkannya di kantor Bank Indonesia maupun bank umum hingga batas akhir 1 Desember 2033 (10 tahun sejak pencabutan)."
+    },
+    "variants": [
+      {
+        "year": "1993",
+        "material": "Bimetal (Kupronikel / Aluminium-Perunggu)",
+        "mintage": null,
+        "note": "Tahun emisi perdana terbit 8 Maret 1993 (KM# 56)"
+      },
+      {
+        "year": "1994",
+        "material": "Bimetal (Kupronikel / Aluminium-Perunggu)",
+        "mintage": null,
+        "note": "Cetak reguler"
+      },
+      {
+        "year": "1995",
+        "material": "Bimetal (Kupronikel / Aluminium-Perunggu)",
+        "mintage": null,
+        "note": "Cetak reguler (spesimen utama pada dataset)"
+      },
+      {
+        "year": "1996",
+        "material": "Bimetal (Kupronikel / Aluminium-Perunggu)",
+        "mintage": null,
+        "note": "Cetak reguler"
+      },
+      {
+        "year": "1997",
+        "material": "Bimetal (Kupronikel / Aluminium-Perunggu)",
+        "mintage": null,
+        "note": "Cetak reguler"
+      },
+      {
+        "year": "2000",
+        "material": "Bimetal (Kupronikel / Aluminium-Perunggu)",
+        "mintage": null,
+        "note": "Tahun cetak terakhir (tahun 1998 dan 1999 tidak dicetak untuk edaran reguler)"
+      }
+    ],
+    "collector_value": {
+      "currency": "IDR",
+      "updated_at": "2026-11",
+      "by_grade": [
+        {
+          "grade": "UNC",
+          "min": 25000,
+          "max": 85000
+        },
+        {
+          "grade": "XF",
+          "min": 10000,
+          "max": 25000
+        },
+        {
+          "grade": "VF",
+          "min": 4000,
+          "max": 10000
+        },
+        {
+          "grade": "F",
+          "min": 2000,
+          "max": 4000
+        }
+      ],
+      "source": "Pantauan pasar numismatik Indonesia & katalog Numista (KM# 56)",
+      "disclaimer": "Harga bersifat perkiraan pasar kolektor dan bergantung pada tahun cetak serta kondisi kilau dua logam (terutama tahun 1994 dan 1997 yang relatif lebih jarang dalam grade UNC)."
+    },
+    "care": {
+      "grading_tips": [
+        "Periksa ketajaman helai pelepah dan buah kelapa sawit di inti tengah kuning serta kejelasan huruf KELAPA SAWIT di cincin perak.",
+        "Pastikan sambungan antara inti tengah Aluminium-Perunggu dan cincin luar Kupronikel masih rapat sempurna tanpa celah longgar atau kerak oksidasi."
+      ],
+      "storage_tips": [
+        "Simpan dalam kapsul koin atau milar flip berdiameter 27 mm bebas PVC di tempat kering.",
+        "Hindari kelembapan tinggi karena perbedaan dua jenis logam dapat memicu korosi galvanik di garis sambungan bila basah."
+      ],
+      "donts": [
+        "Jangan memukul atau mencoba melepas inti kuning tengahnya, dan jangan menggosok permukaan koin dengan bahan pemoles abrasif.",
+        "Jangan merendam koin dengan larutan asam atau pemutih karena merusak kedua jenis logam dengan laju berbeda."
+      ]
+    },
+    "fun_facts": [
+      "Satu-satunya koin rupiah edaran reguler Indonesia yang memakai konstruksi dwi-logam (bimetal) dengan inti kuning Aluminium-Perunggu 18 mm tertanam di dalam cincin luar perak Kupronikel 26 mm.",
+      "Tepinya memiliki gerigi terputus-putus (interrupted milled) dan bobot 8,60 gram yang jauh lebih berat daripada koin Rp1000 Angklung berbahan baja berlapis nikel (2010).",
+      "Masa berlaku edarnya mencapai lebih dari 30 tahun (1993 - 2023), menjadikannya koin bimetal yang sangat populer di kalangan kolektor Indonesia setelah resmi dicabut."
+    ],
+    "similar_coins": [
+      {
+        "slug": "50-komodo",
+        "how_to_differ": "Rp50 Komodo seluruh permukaannya kuning keemasan (diameter 20 mm, 3,18 g), sedangkan Rp1000 Kelapa Sawit memiliki cincin luar putih keperakan mengelilingi inti emas (diameter 26 mm, 8,60 g)."
+      },
+      {
+        "slug": "50-cendrawasih",
+        "how_to_differ": "Rp50 Cendrawasih berbahan Kupronikel perak polos tanpa inti emas di tengah (24 mm, 6,06 g), sedangkan Rp1000 Kelapa Sawit tampak kontras dua warna di tengah dan pinggir dengan tulisan nominal Rp 1000."
+      }
+    ],
+    "references": [
+      {
+        "title": "Bank Indonesia - Pencabutan dan Penarikan Uang Rupiah Logam Pecahan 500 TE 1991/1997 dan 1000 TE 1993 (PBI No. 25/10/PBI/2023)",
+        "url": "https://www.bi.go.id",
+        "accessed_at": "2026-11"
+      },
+      {
+        "title": "Numista Catalog (KM# 56) - 1000 Rupiah Kelapa Sawit (1993-2000)",
+        "url": "https://en.numista.com",
+        "accessed_at": "2026-11"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "verified_by": "Katalog Numismatik Bank Indonesia & Numista (KM# 56)",
+      "verified_at": "2026-11-29"
+    }
+  }
+]
