@@ -164,6 +164,40 @@ export function HomePage() {
               <code className="font-mono text-xs">coin_id</code> bebas kebocoran data
               {accuracy != null ? ` dengan akurasi uji ${formatPercent(accuracy)}` : ""}.
             </p>
+
+            {model && (
+              <div className="mt-6 space-y-3">
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+                  {[
+                    { label: "Akurasi", val: model.test.accuracy },
+                    { label: "Presisi", val: model.test.macro_precision },
+                    { label: "Recall", val: model.test.macro_recall },
+                    { label: "Spesifisitas", val: model.test.macro_specificity },
+                    { label: "F1-Score", val: model.test.macro_f1 },
+                  ].map((m) => (
+                    <div
+                      key={m.label}
+                      className="border border-line bg-paper p-3"
+                    >
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+                        {m.label}
+                      </span>
+                      <span className="mt-1 block font-display text-lg font-black text-ink">
+                        {m.val != null ? formatPercent(m.val) : "-"}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <div>
+                  <Link
+                    to="/metodologi"
+                    className="inline-flex min-h-[40px] items-center font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-signal-strong hover:underline"
+                  >
+                    [LIHAT MATRIKS EVALUASI &amp; CONFUSION MATRIX LENGKAP]
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-4 lg:col-span-5">

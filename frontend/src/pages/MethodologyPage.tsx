@@ -118,6 +118,7 @@ export function MethodologyPage() {
   const [model, setModel] = useState<ModelInfo | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [evalMode, setEvalMode] = useState<"holdout" | "cv_oof">("holdout");
 
   useEffect(() => {
     fetchModelInfo()
@@ -223,210 +224,437 @@ export function MethodologyPage() {
           </div>
         )}
 
-        {model && (
-          <div className="space-y-14">
-            {/* Ringkasan Angka */}
-            <div>
-              <BracketLabel variant="signal">HASIL EVALUASI TERKINI</BracketLabel>
-              <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="min-w-0 overflow-hidden border border-line p-5">
-                  <span className="font-mono text-[11px] uppercase text-muted">
-                    AKURASI HOLD-OUT TEST
-                  </span>
-                  <div className="mt-2 font-display-wide text-[clamp(2rem,4vw,3rem)] font-black leading-tight text-signal">
-                    {formatPercent(model.test.accuracy ?? 0)}
-                  </div>
-                  <span className="font-mono text-[10px] text-muted">
-                    n = {model.test.test_size ?? "-"} citra uji
-                  </span>
+        {model && (() => {
+          const activeEval =
+            evalMode === "cv_oof" && model.cv_oof ? model.cv_oof : model.test;
+          const cmMatrix = activeEval.confusion_matrix.matrix;
+          const cmLabels = activeEval.confusion_matrix.labels;
+          const colTotals =
+            cmMatrix.length > 0
+              ? cmMatrix[0].map((_, cIdx) =>
+                  cmMatrix.reduce((acc, r) => acc + (r[cIdx] ?? 0), 0)
+                )
+              : [];
+          const grandTotal = colTotals.reduce((a, b) => a + b, 0);
+
+          const scoreCards = [
+            {
+              label: "AKURASI (ACCURACY)",
+              value: activeEval.accuracy ?? 0,
+              formula: "(TP + TN) / Total",
+              highlight: true,
+            },
+            {
+              label: "PRESISI (PRECISION)",
+              value: activeEval.macro_precision ?? 0,
+              formula: "TP / (TP + FP)",
+              highlight: false,
+            },
+            {
+              label: "RECALL (SENSITIVITAS)",
+              value: activeEval.macro_recall ?? 0,
+              formula: "TP / (TP + FN)",
+              highlight: false,
+            },
+            {
+              label: "SPESIFISITAS (TNR)",
+              value: activeEval.macro_specificity ?? 0,
+              formula: "TN / (TN + FP)",
+              highlight: false,
+            },
+            {
+              label: "F1-SCORE (MACRO)",
+              value: activeEval.macro_f1 ?? 0,
+              formula: "2 * (P * R) / (P + R)",
+              highlight: true,
+            },
+          ];
+
+          return (
+            <div className="space-y-14">
+              {/* Pemilih Mode Evaluasi & 5 Skor Utama */}
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <BracketLabel variant="signal">
+                    MATRIKS &amp; SKOR EVALUASI LENGKAP
+                  </BracketLabel>
+
+                  {model.cv_oof && (
+                    <div
+                      className="flex flex-wrap gap-2"
+                      role="group"
+                      aria-label="Pilih skema evaluasi"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setEvalMode("holdout")}
+                        className={
+                          evalMode === "holdout"
+                            ? "min-h-[40px] border border-ink bg-ink px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-paper"
+                            : "min-h-[40px] border border-line bg-paper px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-ink hover:border-ink"
+                        }
+                      >
+                        HOLD-OUT TEST (N={model.test.test_size ?? "-"})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEvalMode("cv_oof")}
+                        className={
+                          evalMode === "cv_oof"
+                            ? "min-h-[40px] border border-ink bg-ink px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-paper"
+                            : "min-h-[40px] border border-line bg-paper px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-ink hover:border-ink"
+                        }
+                      >
+                        5-FOLD GROUP-CV OOF (N={model.cv_oof.test_size ?? "-"})
+                      </button>
+                    </div>
+                  )}
                 </div>
-                <div className="min-w-0 overflow-hidden border border-line p-5">
-                  <span className="font-mono text-[11px] uppercase text-muted">
-                    MACRO-F1 HOLD-OUT
-                  </span>
-                  <div className="mt-2 font-display-wide text-[clamp(2rem,4vw,3rem)] font-black leading-tight text-ink">
-                    {formatPercent(model.test.macro_f1 ?? 0)}
-                  </div>
-                  <span className="font-mono text-[10px] text-muted">
-                    Target PRD &gt;= 85%
-                  </span>
+
+                {/* 5 Kartu Skor Evaluasi: Akurasi, Presisi, Recall, Spesifisitas, F1-Score */}
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                  {scoreCards.map((card) => (
+                    <div
+                      key={card.label}
+                      className="min-w-0 overflow-hidden border border-line bg-paper p-5"
+                    >
+                      <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+                        {card.label}
+                      </span>
+                      <div
+                        className={
+                          card.highlight
+                            ? "mt-2 font-display-wide text-[clamp(1.85rem,3.2vw,2.75rem)] font-black leading-tight text-signal"
+                            : "mt-2 font-display-wide text-[clamp(1.85rem,3.2vw,2.75rem)] font-black leading-tight text-ink"
+                        }
+                      >
+                        {formatPercent(card.value)}
+                      </div>
+                      <span className="mt-1 block font-mono text-[10px] text-muted">
+                        Rumus: {card.formula}
+                      </span>
+                    </div>
+                  ))}
                 </div>
-                <div className="min-w-0 overflow-hidden border border-line p-5">
-                  <span className="font-mono text-[11px] uppercase text-muted">
-                    GROUP-CV MACRO-F1
+
+                {/* Info Ringkas Parameter & Dataset */}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-line bg-paper px-5 py-3 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+                  <span>
+                    SKEMA:{" "}
+                    <strong className="text-ink">
+                      {evalMode === "cv_oof"
+                        ? `OUT-OF-FOLD 5-FOLD GROUP-CV (N=${activeEval.test_size ?? "-"})`
+                        : `HOLD-OUT TEST BEBAS BOCORAN (N=${activeEval.test_size ?? "-"})`}
+                    </strong>
                   </span>
-                  <div className="mt-2 font-display-wide text-[clamp(2rem,4vw,3rem)] font-black leading-tight text-ink">
-                    {formatPercent(model.cv_macro_f1 ?? 0)}
-                  </div>
-                  <span className="font-mono text-[10px] text-muted">
-                    5-Fold StratifiedGroupKFold
+                  <span>
+                    PARAMETER KNN:{" "}
+                    <strong className="text-ink">
+                      K={String(model.best_params.n_neighbors ?? "-")} /{" "}
+                      {String(model.best_params.metric ?? "-")} /{" "}
+                      {String(model.best_params.weights ?? "-")}
+                    </strong>
                   </span>
-                </div>
-                <div className="min-w-0 overflow-hidden border border-line p-5">
-                  <span className="font-mono text-[11px] uppercase text-muted">
-                    PARAMETER KNN TERBAIK
-                  </span>
-                  <div className="mt-2 font-display text-2xl font-black uppercase text-ink">
-                    k = {String(model.best_params.n_neighbors ?? "-")}
-                  </div>
-                  <span className="font-mono text-[11px] uppercase text-signal-strong">
-                    {String(model.best_params.metric ?? "-")} /{" "}
-                    {String(model.best_params.weights ?? "-")}
+                  <span>
+                    DIMENSI FITUR:{" "}
+                    <strong className="text-signal-strong">
+                      {model.total_feature_dims}D HYBRID SVM + KNN
+                    </strong>
                   </span>
                 </div>
               </div>
-            </div>
 
-            {/* Per-Class & Confusion Matrix */}
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-              <div className="border border-line p-6 lg:col-span-6">
-                <BracketLabel>METRIK PER KELAS (HOLD-OUT TEST)</BracketLabel>
-                <div className="mt-5 overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-xs">
-                    <thead>
-                      <tr className="border-b border-line font-mono text-[11px] uppercase text-muted">
-                        <th className="py-2 pr-3">Kelas</th>
-                        <th className="py-2 px-2">Prec</th>
-                        <th className="py-2 px-2">Rec</th>
-                        <th className="py-2 px-2">F1</th>
-                        <th className="py-2 pl-2 text-right">Support</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {model.test.per_class.map((row) => (
-                        <tr key={row.label} className="border-b border-line">
-                          <td className="py-3 pr-3 font-medium">{row.name}</td>
-                          <td className="py-3 px-2 font-mono">{row.precision.toFixed(2)}</td>
-                          <td className="py-3 px-2 font-mono">{row.recall.toFixed(2)}</td>
-                          <td className="py-3 px-2 font-mono font-bold text-signal-strong">
-                            {row.f1.toFixed(2)}
-                          </td>
-                          <td className="py-3 pl-2 text-right font-mono">{row.support}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div className="border border-line p-6 lg:col-span-6">
-                <BracketLabel>CONFUSION MATRIX (BARIS=AKTUAL, KOLOM=PREDIKSI)</BracketLabel>
-                <div className="mt-5 overflow-x-auto">
-                  <table className="w-full border-collapse text-center font-mono text-xs">
-                    <thead>
-                      <tr>
-                        <th className="p-2 text-left text-[10px] text-muted">
-                          Aktual \ Pred
-                        </th>
-                        {model.test.confusion_matrix.labels.map((lbl) => (
-                          <th key={lbl} className="p-2 text-[10px] uppercase text-muted">
-                            {lbl.replace(" Rupiah", "")}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {model.test.confusion_matrix.matrix.map((row, rIdx) => (
-                        <tr key={rIdx} className="border-t border-line">
-                          <th className="p-2 text-left text-[10px] uppercase text-ink">
-                            {model.test.confusion_matrix.labels[rIdx]?.replace(
-                              " Rupiah",
-                              ""
-                            )}
-                          </th>
-                          {row.map((val, cIdx) => {
-                            const isDiag = rIdx === cIdx;
-                            return (
-                              <td
-                                key={cIdx}
-                                className={
-                                  isDiag
-                                    ? "bg-ink p-3 font-bold text-paper"
-                                    : val > 0
-                                      ? "bg-signal p-3 font-bold text-white"
-                                      : "p-3 text-muted"
-                                }
-                              >
-                                {val}
-                              </td>
-                            );
-                          })}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-
-            {/* Kurva Bias-Variance F1 vs k */}
-            <F1CurveChart data={model.f1_vs_k} />
-
-            {/* Benchmark Multi-Level (Replikasi Struktur Jurnal SerendibCoins) */}
-            {model.benchmarks.length > 0 && (
-              <div className="border border-line p-6">
+              {/* Tabel Matriks Evaluasi Lengkap Per Kelas + Rata-rata */}
+              <div className="border border-line bg-paper p-6">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <BracketLabel variant="signal">
-                    BENCHMARK BERTINGKAT: KNN VS SVM VS RANDOM FOREST
+                    TABEL MATRIKS EVALUASI PER KELAS (ONE-VS-REST)
                   </BracketLabel>
                   <span className="font-mono text-[11px] text-muted">
-                    MENGADOPSI STRUKTUR EKSPERIMEN JURNAL SERENDIBCOINS
+                    TP, TN, FP, FN, AKURASI, PRESISI, RECALL, SPESIFISITAS, DAN F1-SCORE
                   </span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-xs">
                     <thead>
                       <tr className="border-b border-line bg-ink font-mono text-[11px] uppercase text-paper">
-                        <th className="px-4 py-3">Level</th>
-                        <th className="px-4 py-3">Set Fitur</th>
-                        <th className="px-4 py-3">Klasifier</th>
-                        <th className="px-4 py-3">Group-CV F1</th>
-                        <th className="px-4 py-3">Test Akurasi</th>
-                        <th className="px-4 py-3">Test Macro-F1</th>
+                        <th scope="col" className="px-3 py-3">Kelas Koin</th>
+                        <th scope="col" className="px-2.5 py-3 text-right">TP</th>
+                        <th scope="col" className="px-2.5 py-3 text-right">TN</th>
+                        <th scope="col" className="px-2.5 py-3 text-right">FP</th>
+                        <th scope="col" className="px-2.5 py-3 text-right">FN</th>
+                        <th scope="col" className="px-3 py-3 text-right">Akurasi</th>
+                        <th scope="col" className="px-3 py-3 text-right">Presisi</th>
+                        <th scope="col" className="px-3 py-3 text-right">Recall</th>
+                        <th scope="col" className="px-3 py-3 text-right">Spesifisitas</th>
+                        <th scope="col" className="px-3 py-3 text-right">F1-Score</th>
+                        <th scope="col" className="px-3 py-3 text-right">Support</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {model.benchmarks.map((b, idx) => {
-                        const isMain = b.level === "Level 3" && b.classifier === "KNN";
-                        return (
-                          <tr
-                            key={idx}
-                            className={
-                              isMain
-                                ? "border-b border-line bg-signal/10 font-bold"
-                                : "border-b border-line"
-                            }
-                          >
-                            <td className="px-4 py-3 font-mono">{b.level}</td>
-                            <td className="px-4 py-3">{b.features}</td>
-                            <td className="px-4 py-3 font-mono">
-                              {b.classifier}
-                              {isMain && " [MODEL AKTIF]"}
-                            </td>
-                            <td className="px-4 py-3 font-mono">
-                              {(b.cv_macro_f1 * 100).toFixed(2)}%
-                            </td>
-                            <td className="px-4 py-3 font-mono">
-                              {(b.test_accuracy * 100).toFixed(2)}%
-                            </td>
-                            <td className="px-4 py-3 font-mono">
-                              {(b.test_macro_f1 * 100).toFixed(2)}%
-                            </td>
-                          </tr>
-                        );
-                      })}
+                      {activeEval.per_class.map((row) => (
+                        <tr key={row.label} className="border-b border-line">
+                          <th scope="row" className="px-3 py-3 font-medium text-ink">
+                            {row.name}
+                          </th>
+                          <td className="px-2.5 py-3 text-right font-mono font-bold text-ink">
+                            {row.tp ?? "-"}
+                          </td>
+                          <td className="px-2.5 py-3 text-right font-mono text-muted">
+                            {row.tn ?? "-"}
+                          </td>
+                          <td className="px-2.5 py-3 text-right font-mono text-muted">
+                            {row.fp ?? "-"}
+                          </td>
+                          <td className="px-2.5 py-3 text-right font-mono text-muted">
+                            {row.fn ?? "-"}
+                          </td>
+                          <td className="px-3 py-3 text-right font-mono">
+                            {row.accuracy != null ? `${(row.accuracy * 100).toFixed(2)}%` : "-"}
+                          </td>
+                          <td className="px-3 py-3 text-right font-mono">
+                            {(row.precision * 100).toFixed(2)}%
+                          </td>
+                          <td className="px-3 py-3 text-right font-mono">
+                            {(row.recall * 100).toFixed(2)}%
+                          </td>
+                          <td className="px-3 py-3 text-right font-mono">
+                            {row.specificity != null ? `${(row.specificity * 100).toFixed(2)}%` : "-"}
+                          </td>
+                          <td className="px-3 py-3 text-right font-mono font-bold text-signal-strong">
+                            {(row.f1 * 100).toFixed(2)}%
+                          </td>
+                          <td className="px-3 py-3 text-right font-mono">{row.support}</td>
+                        </tr>
+                      ))}
                     </tbody>
+                    <tfoot>
+                      <tr className="border-t-2 border-ink bg-signal/10 font-bold">
+                        <th scope="row" className="px-3 py-3 font-mono text-[11px] uppercase text-ink">
+                          Rata-rata Makro (Macro Avg)
+                        </th>
+                        <td className="px-2.5 py-3 text-right font-mono">-</td>
+                        <td className="px-2.5 py-3 text-right font-mono">-</td>
+                        <td className="px-2.5 py-3 text-right font-mono">-</td>
+                        <td className="px-2.5 py-3 text-right font-mono">-</td>
+                        <td className="px-3 py-3 text-right font-mono">
+                          {formatPercent(activeEval.accuracy ?? 0)}
+                        </td>
+                        <td className="px-3 py-3 text-right font-mono">
+                          {formatPercent(activeEval.macro_precision ?? 0)}
+                        </td>
+                        <td className="px-3 py-3 text-right font-mono">
+                          {formatPercent(activeEval.macro_recall ?? 0)}
+                        </td>
+                        <td className="px-3 py-3 text-right font-mono">
+                          {formatPercent(activeEval.macro_specificity ?? 0)}
+                        </td>
+                        <td className="px-3 py-3 text-right font-mono text-signal-strong">
+                          {formatPercent(activeEval.macro_f1 ?? 0)}
+                        </td>
+                        <td className="px-3 py-3 text-right font-mono">
+                          {activeEval.test_size ?? grandTotal}
+                        </td>
+                      </tr>
+                      <tr className="border-t border-line font-medium">
+                        <th scope="row" className="px-3 py-3 font-mono text-[11px] uppercase text-muted">
+                          Rata-rata Tertimbang (Weighted Avg)
+                        </th>
+                        <td className="px-2.5 py-3 text-right font-mono text-muted">-</td>
+                        <td className="px-2.5 py-3 text-right font-mono text-muted">-</td>
+                        <td className="px-2.5 py-3 text-right font-mono text-muted">-</td>
+                        <td className="px-2.5 py-3 text-right font-mono text-muted">-</td>
+                        <td className="px-3 py-3 text-right font-mono">
+                          {formatPercent(activeEval.accuracy ?? 0)}
+                        </td>
+                        <td className="px-3 py-3 text-right font-mono">
+                          {formatPercent(activeEval.weighted_precision ?? activeEval.macro_precision ?? 0)}
+                        </td>
+                        <td className="px-3 py-3 text-right font-mono">
+                          {formatPercent(activeEval.weighted_recall ?? activeEval.macro_recall ?? 0)}
+                        </td>
+                        <td className="px-3 py-3 text-right font-mono">
+                          {formatPercent(activeEval.weighted_specificity ?? activeEval.macro_specificity ?? 0)}
+                        </td>
+                        <td className="px-3 py-3 text-right font-mono font-bold">
+                          {formatPercent(activeEval.weighted_f1 ?? activeEval.macro_f1 ?? 0)}
+                        </td>
+                        <td className="px-3 py-3 text-right font-mono">
+                          {activeEval.test_size ?? grandTotal}
+                        </td>
+                      </tr>
+                    </tfoot>
                   </table>
                 </div>
               </div>
-            )}
 
-            <div className="flex flex-wrap gap-3">
-              <PillButton to="/identifikasi">COBA DETEKSI KOIN</PillButton>
-              <PillButton to="/katalog">LIHAT KATALOG KOIN</PillButton>
+              {/* Confusion Matrix & Kurva Bias-Variance */}
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div className="border border-line bg-paper p-6 lg:col-span-6">
+                  <BracketLabel>
+                    CONFUSION MATRIX (BARIS = AKTUAL, KOLOM = PREDIKSI)
+                  </BracketLabel>
+                  <div className="mt-5 overflow-x-auto">
+                    <table className="w-full border-collapse text-center font-mono text-xs">
+                      <thead>
+                        <tr>
+                          <th scope="col" className="p-2 text-left text-[10px] text-muted">
+                            Aktual \ Prediksi
+                          </th>
+                          {cmLabels.map((lbl) => (
+                            <th key={lbl} scope="col" className="p-2 text-[10px] uppercase text-muted">
+                              {lbl.replace(" Rupiah", "")}
+                            </th>
+                          ))}
+                          <th scope="col" className="p-2 text-[10px] uppercase text-muted">
+                            Total Aktual
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {cmMatrix.map((row, rIdx) => {
+                          const rowSum = row.reduce((a, b) => a + b, 0);
+                          return (
+                            <tr key={rIdx} className="border-t border-line">
+                              <th scope="row" className="p-2 text-left text-[10px] uppercase text-ink">
+                                {cmLabels[rIdx]?.replace(" Rupiah", "")}
+                              </th>
+                              {row.map((val, cIdx) => {
+                                const isDiag = rIdx === cIdx;
+                                return (
+                                  <td
+                                    key={cIdx}
+                                    className={
+                                      isDiag
+                                        ? "bg-ink p-3 font-bold text-paper"
+                                        : val > 0
+                                          ? "bg-signal p-3 font-bold text-white"
+                                          : "p-3 text-muted"
+                                    }
+                                  >
+                                    {val}
+                                  </td>
+                                );
+                              })}
+                              <td className="border-l border-line p-3 font-bold text-ink">
+                                {rowSum}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                      {colTotals.length > 0 && (
+                        <tfoot>
+                          <tr className="border-t-2 border-ink bg-paper font-bold">
+                            <th scope="row" className="p-2 text-left text-[10px] uppercase text-muted">
+                              Total Prediksi
+                            </th>
+                            {colTotals.map((tot, idx) => (
+                              <td key={idx} className="p-2.5 text-ink">
+                                {tot}
+                              </td>
+                            ))}
+                            <td className="border-l border-line p-2.5 text-signal-strong">
+                              {grandTotal}
+                            </td>
+                          </tr>
+                        </tfoot>
+                      )}
+                    </table>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6">
+                  <F1CurveChart data={model.f1_vs_k} />
+                </div>
+              </div>
+
+              {/* Benchmark Multi-Level */}
+              {model.benchmarks.length > 0 && (
+                <div className="border border-line bg-paper p-6">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                    <BracketLabel variant="signal">
+                      BENCHMARK BERTINGKAT: KNN VS SVM VS RANDOM FOREST VS HYBRID
+                    </BracketLabel>
+                    <span className="font-mono text-[11px] text-muted">
+                      PERBANDINGAN SEMUA SKOR PADA SET UJI HOLD-OUT
+                    </span>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-line bg-ink font-mono text-[11px] uppercase text-paper">
+                          <th scope="col" className="px-3 py-3">Level</th>
+                          <th scope="col" className="px-3 py-3">Set Fitur</th>
+                          <th scope="col" className="px-3 py-3">Klasifier</th>
+                          <th scope="col" className="px-3 py-3 text-right">Group-CV F1</th>
+                          <th scope="col" className="px-3 py-3 text-right">Akurasi</th>
+                          <th scope="col" className="px-3 py-3 text-right">Presisi</th>
+                          <th scope="col" className="px-3 py-3 text-right">Recall</th>
+                          <th scope="col" className="px-3 py-3 text-right">Spesifisitas</th>
+                          <th scope="col" className="px-3 py-3 text-right">F1-Score</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {model.benchmarks.map((b, idx) => {
+                          const isMain =
+                            b.level === "Level 3" &&
+                            b.classifier === "Hybrid (SVM + KNN)";
+                          return (
+                            <tr
+                              key={idx}
+                              className={
+                                isMain
+                                  ? "border-b border-line bg-signal/10 font-bold"
+                                  : "border-b border-line"
+                              }
+                            >
+                              <td className="px-3 py-3 font-mono">{b.level}</td>
+                              <td className="px-3 py-3">{b.features}</td>
+                              <td className="px-3 py-3 font-mono">
+                                {b.classifier}
+                                {isMain && " [MODEL AKTIF]"}
+                              </td>
+                              <td className="px-3 py-3 text-right font-mono">
+                                {(b.cv_macro_f1 * 100).toFixed(2)}%
+                              </td>
+                              <td className="px-3 py-3 text-right font-mono">
+                                {(b.test_accuracy * 100).toFixed(2)}%
+                              </td>
+                              <td className="px-3 py-3 text-right font-mono">
+                                {b.test_precision != null
+                                  ? `${(b.test_precision * 100).toFixed(2)}%`
+                                  : "-"}
+                              </td>
+                              <td className="px-3 py-3 text-right font-mono">
+                                {b.test_recall != null
+                                  ? `${(b.test_recall * 100).toFixed(2)}%`
+                                  : "-"}
+                              </td>
+                              <td className="px-3 py-3 text-right font-mono">
+                                {b.test_specificity != null
+                                  ? `${(b.test_specificity * 100).toFixed(2)}%`
+                                  : "-"}
+                              </td>
+                              <td className="px-3 py-3 text-right font-mono text-signal-strong">
+                                {(b.test_macro_f1 * 100).toFixed(2)}%
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              <div className="flex flex-wrap gap-3">
+                <PillButton to="/identifikasi">COBA DETEKSI KOIN</PillButton>
+                <PillButton to="/katalog">LIHAT KATALOG KOIN</PillButton>
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
       </section>
     </div>
   );

@@ -28,6 +28,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from coin_classifier.config import Status, class_slug, display_name  # noqa: E402
+from coin_classifier.evaluation import compute_confusion_metrics  # noqa: E402
 from coin_classifier.pipeline import CoinClassifierPipeline  # noqa: E402
 
 logger = logging.getLogger("koindoeloe_api")
@@ -413,6 +414,52 @@ def get_coin(slug: str) -> Dict[str, Any]:
     return coin
 
 
+def _format_eval_block(block: Dict[str, Any], fallback_labels: List[str]) -> Dict[str, Any]:
+    """Pastikan blok evaluasi memiliki Akurasi, Presisi, Recall, Spesifisitas, F1, dan TP/TN/FP/FN lengkap."""
+    raw_cm = block.get("confusion_matrix", [])
+    raw_labels = block.get("confusion_matrix_labels") or fallback_labels
+    if raw_cm and raw_labels and (
+        "macro_specificity" not in block
+        or not block.get("per_class")
+        or "specificity" not in block["per_class"][0]
+    ):
+        computed = compute_confusion_metrics(np.asarray(raw_cm, dtype=np.int64), list(raw_labels))
+        merged = {**computed, **block}
+        merged["per_class"] = computed["per_class"]
+        for k in (
+            "macro_precision",
+            "macro_recall",
+            "macro_specificity",
+            "macro_f1",
+            "weighted_precision",
+            "weighted_recall",
+            "weighted_specificity",
+            "weighted_f1",
+        ):
+            merged[k] = computed[k]
+        block = merged
+
+    return {
+        "test_size": block.get("test_size"),
+        "accuracy": block.get("accuracy"),
+        "macro_precision": block.get("macro_precision"),
+        "macro_recall": block.get("macro_recall"),
+        "macro_specificity": block.get("macro_specificity"),
+        "macro_f1": block.get("macro_f1"),
+        "weighted_precision": block.get("weighted_precision"),
+        "weighted_recall": block.get("weighted_recall"),
+        "weighted_specificity": block.get("weighted_specificity"),
+        "weighted_f1": block.get("weighted_f1"),
+        "target_met": block.get("target_met"),
+        "per_class": block.get("per_class", []),
+        "confusion_matrix": {
+            "labels": block.get("confusion_matrix_display_labels")
+            or block.get("confusion_matrix_labels", []),
+            "matrix": block.get("confusion_matrix", []),
+        },
+    }
+
+
 @app.get("/api/model")
 def get_model_info() -> Dict[str, Any]:
     if not state.metadata:
@@ -422,6 +469,8 @@ def get_model_info() -> Dict[str, Any]:
         )
     metrics = state.metadata.get("metrics", {})
     ds_summary = metrics.get("dataset_summary", {})
+    cls_names = state.metadata.get("class_names", [])
+    cv_oof_raw = metrics.get("cv_oof")
     return {
         "algorithm": state.metadata.get("algorithm", "KNN"),
         "model_version": state.metadata.get("model_version", "knn"),
@@ -433,25 +482,15 @@ def get_model_info() -> Dict[str, Any]:
         "rejection_threshold": state.metadata.get("rejection_threshold"),
         "f1_vs_k": state.metadata.get("f1_vs_k", []),
         "benchmarks": state.metadata.get("benchmarks", []),
-        "test": {
-            "test_size": metrics.get("test_size"),
-            "accuracy": metrics.get("accuracy"),
-            "macro_f1": metrics.get("macro_f1"),
-            "target_met": metrics.get("target_met"),
-            "per_class": metrics.get("per_class", []),
-            "confusion_matrix": {
-                "labels": metrics.get("confusion_matrix_display_labels")
-                or metrics.get("confusion_matrix_labels", []),
-                "matrix": metrics.get("confusion_matrix", []),
-            },
-        },
+        "test": _format_eval_block(metrics, cls_names),
+        "cv_oof": _format_eval_block(cv_oof_raw, cls_names) if isinstance(cv_oof_raw, dict) else None,
         "dataset": {
-            "total_images": ds_summary.get("total_images", 229),
-            "valid_images": ds_summary.get("valid_images", 223),
-            "failed_images": ds_summary.get("failed_images", 6),
-            "unique_coins": ds_summary.get("unique_coins", 45),
-            "train_images": ds_summary.get("train_images", 181),
-            "test_images": ds_summary.get("test_images", 42),
+            "total_images": ds_summary.get("total_images", 245),
+            "valid_images": ds_summary.get("valid_images", 245),
+            "failed_images": ds_summary.get("failed_images", 0),
+            "unique_coins": ds_summary.get("unique_coins", 60),
+            "train_images": ds_summary.get("train_images", 200),
+            "test_images": ds_summary.get("test_images", 45),
             "classes": ds_summary.get("classes", len(state.catalog_list)),
         },
     }
