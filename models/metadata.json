@@ -1,6 +1,6 @@
 {
-  "created_at": "2026-11-29T22:24:40",
-  "model_version": "knn-2026-11-29",
+  "created_at": "2026-12-03T10:35:32",
+  "model_version": "knn-2026-12-03",
   "algorithm": "KNN",
   "class_names": [
     "1000 kelapasawit",
@@ -110,65 +110,77 @@
   },
   "best_params": {
     "metric": "euclidean",
-    "n_neighbors": 15,
+    "n_neighbors": 13,
     "weights": "distance"
   },
-  "cv_best_macro_f1": 0.9709193218013544,
+  "cv_best_macro_f1": 0.976002912002912,
   "f1_vs_k": [
     {
       "k": 1,
       "train_f1": 1.0,
-      "val_f1": 0.9775
+      "val_f1": 0.9771
     },
     {
       "k": 3,
       "train_f1": 1.0,
-      "val_f1": 0.9774
+      "val_f1": 0.9771
     },
     {
       "k": 5,
       "train_f1": 1.0,
-      "val_f1": 0.9771
+      "val_f1": 0.9766
     },
     {
       "k": 7,
       "train_f1": 1.0,
-      "val_f1": 0.976
+      "val_f1": 0.9766
     },
     {
       "k": 9,
       "train_f1": 1.0,
-      "val_f1": 0.9666
+      "val_f1": 0.9709
     },
     {
       "k": 11,
       "train_f1": 1.0,
-      "val_f1": 0.972
+      "val_f1": 0.9709
     },
     {
       "k": 13,
       "train_f1": 1.0,
-      "val_f1": 0.9764
+      "val_f1": 0.976
     },
     {
       "k": 15,
       "train_f1": 1.0,
-      "val_f1": 0.9709
+      "val_f1": 0.9704
     }
   ],
   "rejection_threshold": 18.5,
   "metrics": {
-    "test_size": 45,
-    "accuracy": 1.0,
-    "macro_f1": 1.0,
-    "target_met": true,
+    "test_size": 46,
+    "accuracy": 0.9783,
+    "macro_precision": 0.9815,
+    "macro_recall": 0.9762,
+    "macro_specificity": 0.9885,
+    "macro_f1": 0.9781,
+    "weighted_precision": 0.9795,
+    "weighted_recall": 0.9783,
+    "weighted_specificity": 0.9872,
+    "weighted_f1": 0.9782,
     "per_class": [
       {
         "label": "1000 kelapasawit",
         "slug": "1000-kelapa-sawit",
         "name": "1000 Rupiah (Kelapa Sawit)",
+        "tp": 15,
+        "tn": 31,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
         "precision": 1.0,
         "recall": 1.0,
+        "specificity": 1.0,
         "f1": 1.0,
         "support": 15
       },
@@ -176,19 +188,31 @@
         "label": "50 cendrawasih",
         "slug": "50-cendrawasih",
         "name": "50 Rupiah (Cendrawasih)",
+        "tp": 13,
+        "tn": 32,
+        "fp": 0,
+        "fn": 1,
+        "accuracy": 0.9783,
         "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
+        "recall": 0.9286,
+        "specificity": 1.0,
+        "f1": 0.963,
         "support": 14
       },
       {
         "label": "50 komodo",
         "slug": "50-komodo",
         "name": "50 Rupiah (Komodo)",
-        "precision": 1.0,
+        "tp": 17,
+        "tn": 28,
+        "fp": 1,
+        "fn": 0,
+        "accuracy": 0.9783,
+        "precision": 0.9444,
         "recall": 1.0,
-        "f1": 1.0,
-        "support": 16
+        "specificity": 0.9655,
+        "f1": 0.9714,
+        "support": 17
       }
     ],
     "confusion_matrix": [
@@ -199,13 +223,13 @@
       ],
       [
         0,
-        14,
-        0
+        13,
+        1
       ],
       [
         0,
         0,
-        16
+        17
       ]
     ],
     "confusion_matrix_labels": [
@@ -218,13 +242,100 @@
       "50 Rupiah (Cendrawasih)",
       "50 Rupiah (Komodo)"
     ],
+    "target_met": true,
+    "cv_oof": {
+      "test_size": 198,
+      "accuracy": 0.9949,
+      "macro_precision": 0.996,
+      "macro_recall": 0.995,
+      "macro_specificity": 0.9971,
+      "macro_f1": 0.9955,
+      "weighted_precision": 0.995,
+      "weighted_recall": 0.995,
+      "weighted_specificity": 0.9964,
+      "weighted_f1": 0.9949,
+      "per_class": [
+        {
+          "label": "1000 kelapasawit",
+          "slug": "1000-kelapa-sawit",
+          "name": "1000 Rupiah (Kelapa Sawit)",
+          "tp": 49,
+          "tn": 149,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "support": 49
+        },
+        {
+          "label": "50 cendrawasih",
+          "slug": "50-cendrawasih",
+          "name": "50 Rupiah (Cendrawasih)",
+          "tp": 66,
+          "tn": 131,
+          "fp": 0,
+          "fn": 1,
+          "accuracy": 0.9949,
+          "precision": 1.0,
+          "recall": 0.9851,
+          "specificity": 1.0,
+          "f1": 0.9925,
+          "support": 67
+        },
+        {
+          "label": "50 komodo",
+          "slug": "50-komodo",
+          "name": "50 Rupiah (Komodo)",
+          "tp": 82,
+          "tn": 115,
+          "fp": 1,
+          "fn": 0,
+          "accuracy": 0.9949,
+          "precision": 0.988,
+          "recall": 1.0,
+          "specificity": 0.9914,
+          "f1": 0.9939,
+          "support": 82
+        }
+      ],
+      "confusion_matrix": [
+        [
+          49,
+          0,
+          0
+        ],
+        [
+          0,
+          66,
+          1
+        ],
+        [
+          0,
+          0,
+          82
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "1000 kelapasawit",
+        "50 cendrawasih",
+        "50 komodo"
+      ],
+      "confusion_matrix_display_labels": [
+        "1000 Rupiah (Kelapa Sawit)",
+        "50 Rupiah (Cendrawasih)",
+        "50 Rupiah (Komodo)"
+      ]
+    },
     "dataset_summary": {
-      "total_images": 245,
-      "valid_images": 245,
+      "total_images": 244,
+      "valid_images": 244,
       "failed_images": 0,
-      "unique_coins": 60,
-      "train_images": 200,
-      "test_images": 45,
+      "unique_coins": 59,
+      "train_images": 198,
+      "test_images": 46,
       "classes": 3
     }
   },
@@ -233,96 +344,132 @@
       "level": "Level 1",
       "features": "HSV + GLCM + Edge + Radial + LBP (32D)",
       "classifier": "KNN",
-      "cv_macro_f1": 0.8471,
-      "test_accuracy": 0.9333,
-      "test_macro_f1": 0.9353
+      "cv_macro_f1": 0.8398,
+      "test_accuracy": 0.9565,
+      "test_precision": 0.9649,
+      "test_recall": 0.954,
+      "test_specificity": 0.977,
+      "test_macro_f1": 0.9576
     },
     {
       "level": "Level 1",
       "features": "HSV + GLCM + Edge + Radial + LBP (32D)",
       "classifier": "SVM (RBF)",
-      "cv_macro_f1": 0.9814,
-      "test_accuracy": 0.9778,
-      "test_macro_f1": 0.9776
+      "cv_macro_f1": 0.9752,
+      "test_accuracy": 0.9783,
+      "test_precision": 0.9815,
+      "test_recall": 0.9762,
+      "test_specificity": 0.9885,
+      "test_macro_f1": 0.9781
     },
     {
       "level": "Level 1",
       "features": "HSV + GLCM + Edge + Radial + LBP (32D)",
       "classifier": "Random Forest",
-      "cv_macro_f1": 1.0,
+      "cv_macro_f1": 0.9862,
       "test_accuracy": 1.0,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_specificity": 1.0,
       "test_macro_f1": 1.0
     },
     {
       "level": "Level 1",
       "features": "HSV + GLCM + Edge + Radial + LBP (32D)",
       "classifier": "Hybrid (SVM + KNN)",
-      "cv_macro_f1": 0.946,
-      "test_accuracy": 0.9778,
-      "test_macro_f1": 0.9776
+      "cv_macro_f1": 0.9635,
+      "test_accuracy": 0.9783,
+      "test_precision": 0.9815,
+      "test_recall": 0.9762,
+      "test_specificity": 0.9885,
+      "test_macro_f1": 0.9781
     },
     {
       "level": "Level 2",
       "features": "ORB + RootSIFT BoVW (48D)",
       "classifier": "KNN",
-      "cv_macro_f1": 0.781,
-      "test_accuracy": 0.7556,
-      "test_macro_f1": 0.7523
+      "cv_macro_f1": 0.8628,
+      "test_accuracy": 0.7826,
+      "test_precision": 0.8125,
+      "test_recall": 0.7767,
+      "test_specificity": 0.8888,
+      "test_macro_f1": 0.7846
     },
     {
       "level": "Level 2",
       "features": "ORB + RootSIFT BoVW (48D)",
       "classifier": "SVM (RBF)",
-      "cv_macro_f1": 0.86,
-      "test_accuracy": 0.8889,
-      "test_macro_f1": 0.887
+      "cv_macro_f1": 0.9133,
+      "test_accuracy": 0.7826,
+      "test_precision": 0.8148,
+      "test_recall": 0.7793,
+      "test_specificity": 0.8895,
+      "test_macro_f1": 0.7869
     },
     {
       "level": "Level 2",
       "features": "ORB + RootSIFT BoVW (48D)",
       "classifier": "Random Forest",
-      "cv_macro_f1": 0.8489,
-      "test_accuracy": 0.8,
-      "test_macro_f1": 0.7817
+      "cv_macro_f1": 0.879,
+      "test_accuracy": 0.7826,
+      "test_precision": 0.7884,
+      "test_recall": 0.7867,
+      "test_specificity": 0.8891,
+      "test_macro_f1": 0.7871
     },
     {
       "level": "Level 2",
       "features": "ORB + RootSIFT BoVW (48D)",
       "classifier": "Hybrid (SVM + KNN)",
-      "cv_macro_f1": 0.8416,
-      "test_accuracy": 0.8889,
-      "test_macro_f1": 0.887
+      "cv_macro_f1": 0.9113,
+      "test_accuracy": 0.8261,
+      "test_precision": 0.8426,
+      "test_recall": 0.8269,
+      "test_specificity": 0.911,
+      "test_macro_f1": 0.8324
     },
     {
       "level": "Level 3",
       "features": "Fusion Kalibrasi Penuh (80D)",
       "classifier": "KNN",
-      "cv_macro_f1": 0.9709,
-      "test_accuracy": 1.0,
-      "test_macro_f1": 1.0
+      "cv_macro_f1": 0.976,
+      "test_accuracy": 0.9783,
+      "test_precision": 0.9815,
+      "test_recall": 0.9762,
+      "test_specificity": 0.9885,
+      "test_macro_f1": 0.9781
     },
     {
       "level": "Level 3",
       "features": "Fusion Kalibrasi Penuh (80D)",
       "classifier": "SVM (RBF)",
-      "cv_macro_f1": 1.0,
+      "cv_macro_f1": 0.9955,
       "test_accuracy": 1.0,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_specificity": 1.0,
       "test_macro_f1": 1.0
     },
     {
       "level": "Level 3",
       "features": "Fusion Kalibrasi Penuh (80D)",
       "classifier": "Random Forest",
-      "cv_macro_f1": 0.991,
+      "cv_macro_f1": 0.9819,
       "test_accuracy": 1.0,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_specificity": 1.0,
       "test_macro_f1": 1.0
     },
     {
       "level": "Level 3",
       "features": "Fusion Kalibrasi Penuh (80D)",
       "classifier": "Hybrid (SVM + KNN)",
-      "cv_macro_f1": 0.9814,
+      "cv_macro_f1": 0.9811,
       "test_accuracy": 1.0,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_specificity": 1.0,
       "test_macro_f1": 1.0
     }
   ]

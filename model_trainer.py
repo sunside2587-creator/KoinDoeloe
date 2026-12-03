@@ -95,9 +95,15 @@ def run_training(args: argparse.Namespace) -> None:
         pipe.extractor, burst_gap_seconds=train_cfg.burst_gap_seconds
     ).load(dataset_dir)
 
-    data.report.to_csv(model_dir / "extraction_report.csv", index=False)
-    data.to_frame().to_csv(model_dir / "features.csv", index=False)
-    data.metadata_df.to_csv(model_dir / "metadata_dataset.csv", index=False)
+    def _safe_csv(df, path: Path) -> None:
+        try:
+            df.to_csv(path, index=False)
+        except PermissionError:
+            logger.warning("Berkas '%s' sedang dibuka aplikasi lain; lewati penulisan CSV.", path)
+
+    _safe_csv(data.report, model_dir / "extraction_report.csv")
+    _safe_csv(data.to_frame(), model_dir / "features.csv")
+    _safe_csv(data.metadata_df, model_dir / "metadata_dataset.csv")
     logger.info("Distribusi kelas valid:\n%s", data.to_frame()["label"].value_counts())
 
     # 2. Group-aware hold-out split berbasis coin_id
@@ -149,7 +155,7 @@ def run_training(args: argparse.Namespace) -> None:
         fisher_power=pipe.extractor.config.fisher_power,
     )
 
-    # 5. Evaluasi model final pada Hold-out Test Set
+    # 5. Evaluasi model final pada Hold-out Test Set (+ OOF 5-Fold Group-CV)
     pipe.metrics = evaluate_model(
         pipe,
         X_test,
@@ -157,6 +163,11 @@ def run_training(args: argparse.Namespace) -> None:
         model_dir,
         test_orb_descriptors=test_orb,
         test_sift_descriptors=test_sift,
+        X_train=X_train,
+        y_train=y_train,
+        train_orb_descriptors=train_orb,
+        train_sift_descriptors=train_sift,
+        train_coin_ids=train_cids,
     )
     pipe.metrics["dataset_summary"] = {
         "total_images": int(len(data.report)),

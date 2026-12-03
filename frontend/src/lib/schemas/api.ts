@@ -164,6 +164,41 @@ export const PredictResponseSchema = z.object({
   timing_ms: z.record(z.string(), z.number()).optional(),
 });
 
+export const EvaluationBlockSchema = z.object({
+  test_size: z.number().nullable().optional(),
+  accuracy: z.number().nullable().optional(),
+  macro_precision: z.number().nullable().optional(),
+  macro_recall: z.number().nullable().optional(),
+  macro_specificity: z.number().nullable().optional(),
+  macro_f1: z.number().nullable().optional(),
+  weighted_precision: z.number().nullable().optional(),
+  weighted_recall: z.number().nullable().optional(),
+  weighted_specificity: z.number().nullable().optional(),
+  weighted_f1: z.number().nullable().optional(),
+  target_met: z.boolean().nullable().optional(),
+  per_class: z.array(
+    z.object({
+      label: z.string(),
+      slug: z.string(),
+      name: z.string(),
+      tp: z.number().optional(),
+      tn: z.number().optional(),
+      fp: z.number().optional(),
+      fn: z.number().optional(),
+      accuracy: z.number().optional(),
+      precision: z.number(),
+      recall: z.number(),
+      specificity: z.number().optional(),
+      f1: z.number(),
+      support: z.number(),
+    })
+  ),
+  confusion_matrix: z.object({
+    labels: z.array(z.string()),
+    matrix: z.array(z.array(z.number())),
+  }),
+});
+
 export const ModelInfoSchema = z.object({
   algorithm: z.string(),
   model_version: z.string(),
@@ -187,30 +222,14 @@ export const ModelInfoSchema = z.object({
       classifier: z.string(),
       cv_macro_f1: z.number(),
       test_accuracy: z.number(),
+      test_precision: z.number().optional(),
+      test_recall: z.number().optional(),
+      test_specificity: z.number().optional(),
       test_macro_f1: z.number(),
     })
   ),
-  test: z.object({
-    test_size: z.number().nullable().optional(),
-    accuracy: z.number().nullable().optional(),
-    macro_f1: z.number().nullable().optional(),
-    target_met: z.boolean().nullable().optional(),
-    per_class: z.array(
-      z.object({
-        label: z.string(),
-        slug: z.string(),
-        name: z.string(),
-        precision: z.number(),
-        recall: z.number(),
-        f1: z.number(),
-        support: z.number(),
-      })
-    ),
-    confusion_matrix: z.object({
-      labels: z.array(z.string()),
-      matrix: z.array(z.array(z.number())),
-    }),
-  }),
+  test: EvaluationBlockSchema,
+  cv_oof: EvaluationBlockSchema.nullable().optional(),
   dataset: z.object({
     total_images: z.number(),
     valid_images: z.number(),
@@ -221,6 +240,8 @@ export const ModelInfoSchema = z.object({
     classes: z.number(),
   }),
 });
+
+export type EvaluationBlock = z.infer<typeof EvaluationBlockSchema>;
 
 export type CoinInfo = z.infer<typeof CoinInfoSchema>;
 export type CoinSummary = z.infer<typeof CoinSummarySchema>;
